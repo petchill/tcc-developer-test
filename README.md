@@ -2,6 +2,17 @@
 
 ## Extract Requirement
 
+### Data Model
+
+Questions
+id int (running number)
+question_text char(255)
+answer_1 char(255)
+answer_2 char(255)
+answer_3 char(255)
+answer_4 char(255)
+created_at date
+
 ### API
 
 #### Get All Question 
