@@ -8,5 +8,6 @@ CREATE TABLE question (
     answer_1 VARCHAR(255) NOT NULL,
     answer_2 VARCHAR(255) NOT NULL,
     answer_3 VARCHAR(255) NOT NULL,
-    answer_4 VARCHAR(255) NOT NULL
+    answer_4 VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
