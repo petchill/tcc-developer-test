@@ -30,6 +30,7 @@ func (r *questionRepository) GetAllQuestions(ctx context.Context) ([]mQuestion.Q
 }
 
 func (r *questionRepository) CreateQuestion(ctx context.Context, payload mQuestion.Question) (mQuestion.Question, error) {
+	payload.Id = 0
 	err := r.gorm.Table("question").Create(&payload).Error
 	if err != nil {
 		log.Println("Error CreateQuestion", err)
