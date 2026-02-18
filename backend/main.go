@@ -7,6 +7,10 @@ import (
 
 	"tcc-developer-test-backend/model"
 
+	_h "tcc-developer-test-backend/handler"
+	_r "tcc-developer-test-backend/repository"
+	_s "tcc-developer-test-backend/service"
+
 	"github.com/joho/godotenv"
 	"github.com/labstack/echo/v5"
 	"gorm.io/driver/sqlserver"
@@ -22,12 +26,18 @@ func main() {
 	}
 
 	dsn := config.MSSQL_CONNECTION
-	_, err := gorm.Open(sqlserver.Open(dsn), &gorm.Config{})
+	db, err := gorm.Open(sqlserver.Open(dsn), &gorm.Config{})
 	if err != nil {
 		log.Fatal("Database Connection Fail: ", err)
 	}
 
 	e := echo.New()
+
+	questionRepo := _r.NewQuestionRepository(db)
+	questionService := _s.NewQuestionService(questionRepo)
+	questionHandler := _h.NewQuestionHandler(questionService)
+
+	questionHandler.RegisterRoutes(e)
 
 	e.GET("/healthz", func(c *echo.Context) error {
 		return c.String(http.StatusOK, "Hello, World!")

@@ -22,6 +22,10 @@ func NewQuestionHandler(questionService mQuestion.QuestionService) *questionHand
 }
 
 func (h *questionHandler) RegisterRoutes(e *echo.Echo) {
+	group := e.Group("/questions")
+	group.GET("/", h.GetQuestions)
+	group.POST("/", h.PostQuestions)
+	group.DELETE("/:id", h.DeleteQuestionById)
 
 }
 
@@ -68,7 +72,7 @@ func validatePayload(payload mQuestion.QuestionResponse) error {
 	return nil
 }
 
-func (h *questionHandler) CreateQuestion(c *echo.Context) error {
+func (h *questionHandler) PostQuestions(c *echo.Context) error {
 	ctx := c.Request().Context()
 	payload := mQuestion.QuestionResponse{}
 	if err := c.Bind(&payload); err != nil {
