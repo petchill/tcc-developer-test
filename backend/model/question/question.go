@@ -11,3 +11,15 @@ type Question struct {
 	Answer4      string    `gorm:"answer_4"`
 	CreatedAt    time.Time `gorm:"created_at,omitempty"`
 }
+
+type QuestionResponse struct {
+	Id            int                    `json:"id,omitempty"`
+	Order         int                    `json:"order,omitempty"`
+	QuestionText  string                 `json:"question_text"`
+	AnswerOptions []AnswerOptionResponse `json:"answer_options"`
+}
+
+type AnswerOptionResponse struct {
+	Order int    `json:"order"`
+	Text  string `json:"text"`
+}
