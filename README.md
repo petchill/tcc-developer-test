@@ -1,10 +1,18 @@
 # TCC Developer test project
 
+## How to Run
+
+- init .env file in directories of /backend and /frontend. The values of vars in env are in .env.example
+- run `docker compose -f docker-compose-dev.yml up` 
+- run script in file `script/init-db.sql` in database
+- access frontend web by `http://localhost:5173`
+
 ## Extract Requirement
 
 ### Data Model
 
 Questions
+```
 id int (running number)
 question_text char(255)
 answer_1 char(255)
@@ -12,6 +20,7 @@ answer_2 char(255)
 answer_3 char(255)
 answer_4 char(255)
 created_at date
+```
 
 ### API
 
