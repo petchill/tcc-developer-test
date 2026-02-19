@@ -3,6 +3,7 @@ package handler
 import (
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -23,8 +24,8 @@ func NewQuestionHandler(questionService mQuestion.QuestionService) *questionHand
 
 func (h *questionHandler) RegisterRoutes(e *echo.Echo) {
 	group := e.Group("/questions")
-	group.GET("/", h.GetQuestions)
-	group.POST("/", h.PostQuestions)
+	group.GET("", h.GetQuestions)
+	group.POST("", h.PostQuestions)
 	group.DELETE("/:id", h.DeleteQuestionById)
 
 }
@@ -76,7 +77,12 @@ func (h *questionHandler) PostQuestions(c *echo.Context) error {
 	ctx := c.Request().Context()
 	payload := mQuestion.QuestionResponse{}
 	if err := c.Bind(&payload); err != nil {
+		log.Println("Bind request body error, ", err.Error())
 		return err
+	}
+	err := validatePayload(payload)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, err.Error())
 	}
 	responseData, err := h.questionService.CreateQuestion(ctx, payload)
 	if err != nil {
@@ -86,6 +92,7 @@ func (h *questionHandler) PostQuestions(c *echo.Context) error {
 }
 
 func (h *questionHandler) DeleteQuestionById(c *echo.Context) error {
+	fmt.Println("param", c.Param("id"))
 	id, err := strconv.Atoi(c.Param("id"))
 	if err != nil {
 		return c.JSON(http.StatusBadRequest, map[string]string{"status": "ERROR", "error": "id should be number"})

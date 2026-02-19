@@ -13,6 +13,7 @@ import (
 
 	"github.com/joho/godotenv"
 	"github.com/labstack/echo/v5"
+	"github.com/labstack/echo/v5/middleware"
 	"gorm.io/driver/sqlserver"
 	"gorm.io/gorm"
 )
@@ -32,6 +33,7 @@ func main() {
 	}
 
 	e := echo.New()
+	e.Pre(middleware.RemoveTrailingSlash())
 
 	questionRepo := _r.NewQuestionRepository(db)
 	questionService := _s.NewQuestionService(questionRepo)

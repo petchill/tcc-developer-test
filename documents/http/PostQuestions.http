@@ -1,0 +1,24 @@
+POST http://localhost:1323/questions/
+content-type: application/json
+
+{
+    "question_text": "What is this 2?",
+    "answer_options": [
+        {
+            "order": 1,
+            "text": "pen"
+        },
+        {
+            "order": 2,
+            "text": "apple"
+        },
+        {
+            "order": 3,
+            "text": "pineapple"
+        },
+        {
+            "order": 4,
+            "text": "pencil"
+        }
+    ]
+}
