@@ -33,6 +33,7 @@ func main() {
 	}
 
 	e := echo.New()
+	e.Use(middleware.CORS("http://localhost:5173"))
 	e.Pre(middleware.RemoveTrailingSlash())
 
 	questionRepo := _r.NewQuestionRepository(db)
